@@ -4,6 +4,7 @@ PP.Auction = {
     open = false,
     scanning = false,
     queue = {},
+    quantities = {},
     completed = 0,
     total = 0,
     status = "Open the Auction House to scan.",
@@ -96,6 +97,11 @@ local function savePending(isPartial)
     local itemID = pending.itemID
     local tiers = normalizeTiers(pending.tiers or {})
     if pending.receivedResults then
+        -- Search results cover one item key. Keep the browse total for multiple variants.
+        local known = Auction.quantities[itemID]
+        if not known or (not isPartial and not known.multiple) then
+            Auction.quantities[itemID] = { total = pending.quantity, partial = isPartial }
+        end
         PP.db.prices[itemID] = {
             tiers = tiers,
             checkedAt = now(),
@@ -131,6 +137,8 @@ local function collect(isCommodity)
     end
     if type(count) ~= "number" then return end
     pending.receivedResults = true
+    -- Each update contains the cumulative results, including earlier pages.
+    pending.quantity = 0
     local tiers = {}
     for index = 1, count do
         local result
@@ -140,6 +148,7 @@ local function collect(isCommodity)
             result = api.GetItemSearchResultInfo(pending.itemKey, index)
         end
         if result and type(result.quantity) == "number" and result.quantity > 0 then
+            pending.quantity = pending.quantity + result.quantity
             local unitPrice = result.unitPrice
             if not isCommodity and type(result.buyoutAmount) == "number" and result.buyoutAmount > 0 then
                 unitPrice = result.buyoutAmount / result.quantity
@@ -260,6 +269,7 @@ local function finishCategory(full)
     local allPages = #incomplete == 0
     local listed = browse.items
     Auction.browsePrices = browse.prices
+    Auction.quantities = browse.quantities
     Auction.listedCategories = browse.itemCategories
     browse = nil
     local count = 0
@@ -273,6 +283,7 @@ local function finishCategory(full)
     if allPages then
         for _, recipe in ipairs(PP.Recipes) do
             if not listed[recipe.outputItemID] then
+                Auction.quantities[recipe.outputItemID] = { total = 0 }
                 PP.db.prices[recipe.outputItemID] = { checkedAt = Auction.listedAt, scan = Auction.observationID, noPrice = true }
             end
         end
@@ -300,6 +311,19 @@ function Auction.HandleBrowse(event, added)
             if key and key.itemID and key.itemID > 0 then
                 local itemID = key.itemID
                 browse.itemCategories[itemID] = categories[browse.category].key
+                -- Browse pages and the added event can repeat the same item key.
+                if type(result.totalQuantity) == "number" then
+                    local stock = browse.quantities[itemID]
+                    if not stock then
+                        stock = { total = 0, variants = {} }
+                        browse.quantities[itemID] = stock
+                    end
+                    local variant = table.concat({ key.itemLevel or 0, key.itemSuffix or 0, key.battlePetSpeciesID or 0 }, ":")
+                    local old = stock.variants[variant]
+                    if not old and next(stock.variants) then stock.multiple = true end
+                    stock.total = stock.total - (old or 0) + result.totalQuantity
+                    stock.variants[variant] = result.totalQuantity
+                end
                 local previous = browse.prices[itemID]
                 if not browse.items[itemID] or (type(result.minPrice) == "number" and result.minPrice > 0
                     and (not previous or result.minPrice < previous.copper)) then
@@ -409,9 +433,11 @@ function Auction.StartScan()
     Auction.total = 0
     Auction.scanning = true
     Auction.browsePrices = nil
+    Auction.quantities = {}
+    if PP.UI then PP.UI.Refresh() end
     local api = C_AuctionHouse
     if api.SendBrowseQuery and api.GetBrowseResults then
-        browse = { category = 1, page = 0, items = {}, itemCategories = {}, prices = {}, incomplete = {} }
+        browse = { category = 1, page = 0, items = {}, itemCategories = {}, quantities = {}, prices = {}, incomplete = {} }
         Auction.ProcessQueue()
     else
         browseSummary = "Consumable discovery unavailable (catalog only)"

@@ -16,6 +16,7 @@ local columns = {
     { key = "name", title = "Consumable", width = 265 },
     { key = "requiredLevel", title = "Req. Lv", width = 50 },
     { key = "salePrice", title = "AH / unit", width = 105 },
+    { key = "listedQuantity", title = "AH Qty", width = 75 },
     { key = "outputQuantity", title = "Makes", width = 55 },
     { key = "costPerPotion", title = "Cost / unit", width = 125 },
     { key = "profitPerPotion", title = "Profit / unit", width = 130 },
@@ -145,7 +146,7 @@ end
 function UI.Create()
     if UI.frame then return end
     local frame = CreateFrame("Frame", "PotionProfitDashboard", UIParent, "BasicFrameTemplateWithInset")
-    frame:SetSize(845, 642)
+    frame:SetSize(920, 642)
     frame:SetFrameStrata("HIGH")
     frame:SetMovable(true)
     frame:EnableMouse(true)
@@ -309,6 +310,7 @@ end
 local function buildEntry(recipe, name, requiredLevel)
     local calculation, ingredients, salePrice, saleSource, saleUpdated, browseMinimum, ingredientCost =
         PP.Calculations.EvaluateRecipe(recipe)
+    local stock = PP.Auction.quantities[recipe.outputItemID]
     local costPerUnit
     if calculation then
         costPerUnit = calculation.costPerPotion
@@ -320,6 +322,8 @@ local function buildEntry(recipe, name, requiredLevel)
         name = name,
         requiredLevel = requiredLevel,
         salePrice = salePrice,
+        listedQuantity = stock and stock.total,
+        partialQuantity = stock and stock.partial,
         saleSource = saleSource,
         saleUpdated = saleUpdated,
         ingredientDetails = ingredients,
@@ -411,6 +415,8 @@ function UI.RenderRows()
             row.fields.name:SetText(entry.name)
             row.fields.requiredLevel:SetText(entry.requiredLevel == 0 and "None" or entry.requiredLevel or "?")
             row.fields.salePrice:SetText(money(entry.salePrice) .. (entry.browseMinimum and "*" or ""))
+            row.fields.listedQuantity:SetText(entry.listedQuantity and
+                (entry.listedQuantity .. (entry.partialQuantity and "+" or "")) or "-")
             row.fields.outputQuantity:SetText(entry.outputQuantity or "-")
             row.fields.costPerPotion:SetText(entry.outputQuantity and money(entry.costPerPotion) or "No recipe")
             row.fields.profitPerPotion:SetText(money(entry.profitPerPotion))
