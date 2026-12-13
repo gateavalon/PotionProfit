@@ -1,0 +1,16 @@
+## Interface: 16001
+## Title: PotionProfit
+## Notes: Auction House prices and crafting profitability for WoW Forever consumables.
+## Author: Codex
+## Version: 1.5.4
+## SavedVariablesPerCharacter: PotionProfitDB
+## OptionalDeps: Blizzard_AuctionHouseUI, Blizzard_Professions
+
+Data.lua
+ConsumableRecipes.lua
+Settings.lua
+Calculations.lua
+Professions.lua
+Auction.lua
+UI.lua
+Core.lua

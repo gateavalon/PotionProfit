@@ -1,0 +1,103 @@
+local _, PP = ...
+
+-- Verified against the WoW Forever 1.60.1.71346 client-data categories
+-- "Recovery Potions" and "Potions" on 10 December 2026.  The three recipes
+-- client data still files outside those categories are intentionally excluded.
+PP.CatalogBuild = "1.60.1.71346"
+PP.CatalogVerifiedAt = "2026-12-10"
+PP.Recipes = {
+    { outputItemID = 2455, outputQuantity = 1, name = "Minor Mana Potion", ingredients = { { itemID = 785, quantity = 1, name = "Mageroyal" }, { itemID = 2447, quantity = 1, name = "Peacebloom" }, { itemID = 3371, quantity = 1, name = "Empty Vial" } } },
+    { outputItemID = 250944, outputQuantity = 1, name = "Minor Mender's Potion", ingredients = { { itemID = 785, quantity = 2, name = "Mageroyal" }, { itemID = 2453, quantity = 1, name = "Bruiseweed" }, { itemID = 3371, quantity = 1, name = "Empty Vial" } } },
+    { outputItemID = 250932, outputQuantity = 1, name = "Minor Spellblasting Potion", ingredients = { { itemID = 765, quantity = 1, name = "Silverleaf" }, { itemID = 2447, quantity = 1, name = "Peacebloom" }, { itemID = 3371, quantity = 1, name = "Empty Vial" } } },
+    { outputItemID = 250938, outputQuantity = 1, name = "Minor Frenzy Potion", ingredients = { { itemID = 2449, quantity = 1, name = "Earthroot" }, { itemID = 765, quantity = 1, name = "Silverleaf" }, { itemID = 3371, quantity = 1, name = "Empty Vial" } } },
+    { outputItemID = 2456, outputQuantity = 1, name = "Minor Rejuvenation Potion", ingredients = { { itemID = 785, quantity = 2, name = "Mageroyal" }, { itemID = 2447, quantity = 1, name = "Peacebloom" }, { itemID = 3371, quantity = 1, name = "Empty Vial" } } },
+    { outputItemID = 4596, outputQuantity = 1, name = "Minor Discolored Healing Potion", ingredients = { { itemID = 3371, quantity = 1, name = "Empty Vial" }, { itemID = 2447, quantity = 1, name = "Peacebloom" }, { itemID = 730, quantity = 1, name = "Murloc Eye" } } },
+    { outputItemID = 2459, outputQuantity = 1, name = "Swiftness Potion", ingredients = { { itemID = 2452, quantity = 1, name = "Swiftthistle" }, { itemID = 2450, quantity = 1, name = "Briarthorn" }, { itemID = 3371, quantity = 1, name = "Empty Vial" } } },
+    { outputItemID = 5631, outputQuantity = 1, name = "Rage Potion", ingredients = { { itemID = 5635, quantity = 1, name = "Sharp Claw" }, { itemID = 2450, quantity = 1, name = "Briarthorn" }, { itemID = 3371, quantity = 1, name = "Empty Vial" } } },
+    { outputItemID = 250945, outputQuantity = 1, name = "Lesser Mender's Potion", ingredients = { { itemID = 3356, quantity = 2, name = "Kingsblood" }, { itemID = 3357, quantity = 2, name = "Liferoot" }, { itemID = 3372, quantity = 1, name = "Leaded Vial" } } },
+    { outputItemID = 247239, outputQuantity = 1, name = "Lesser Discolored Healing Potion", ingredients = { { itemID = 3371, quantity = 1, name = "Empty Vial" }, { itemID = 2450, quantity = 1, name = "Briarthorn" }, { itemID = 730, quantity = 1, name = "Murloc Eye" } } },
+    { outputItemID = 250933, outputQuantity = 1, name = "Lesser Spellblasting Potion", ingredients = { { itemID = 785, quantity = 1, name = "Mageroyal" }, { itemID = 765, quantity = 2, name = "Silverleaf" }, { itemID = 3371, quantity = 1, name = "Empty Vial" } } },
+    { outputItemID = 250939, outputQuantity = 1, name = "Lesser Frenzy Potion", ingredients = { { itemID = 2450, quantity = 1, name = "Briarthorn" }, { itemID = 2449, quantity = 2, name = "Earthroot" }, { itemID = 3371, quantity = 1, name = "Empty Vial" } } },
+    { outputItemID = 6051, outputQuantity = 1, name = "Holy Protection Potion", ingredients = { { itemID = 2453, quantity = 1, name = "Bruiseweed" }, { itemID = 2452, quantity = 1, name = "Swiftthistle" }, { itemID = 3371, quantity = 1, name = "Empty Vial" } } },
+    { outputItemID = 6372, outputQuantity = 1, name = "Swim Speed Potion", ingredients = { { itemID = 2452, quantity = 1, name = "Swiftthistle" }, { itemID = 6370, quantity = 1, name = "Blackmouth Oil" }, { itemID = 3371, quantity = 1, name = "Empty Vial" } } },
+    { outputItemID = 3384, outputQuantity = 1, name = "Minor Magic Resistance Potion", ingredients = { { itemID = 785, quantity = 3, name = "Mageroyal" }, { itemID = 3355, quantity = 1, name = "Wild Steelbloom" }, { itemID = 3371, quantity = 1, name = "Empty Vial" } } },
+    { outputItemID = 3385, outputQuantity = 1, name = "Lesser Mana Potion", ingredients = { { itemID = 785, quantity = 1, name = "Mageroyal" }, { itemID = 3820, quantity = 1, name = "Stranglekelp" }, { itemID = 3371, quantity = 1, name = "Empty Vial" } } },
+    { outputItemID = 250946, outputQuantity = 1, name = "Mender's Potion", ingredients = { { itemID = 3819, quantity = 2, name = "Wintersbite" }, { itemID = 4625, quantity = 2, name = "Firebloom" }, { itemID = 3372, quantity = 1, name = "Leaded Vial" } } },
+    { outputItemID = 247240, outputQuantity = 1, name = "Discolored Healing Potion", ingredients = { { itemID = 3372, quantity = 1, name = "Leaded Vial" }, { itemID = 2453, quantity = 1, name = "Bruiseweed" }, { itemID = 730, quantity = 1, name = "Murloc Eye" } } },
+    { outputItemID = 250934, outputQuantity = 1, name = "Spellblasting Potion", ingredients = { { itemID = 3355, quantity = 1, name = "Wild Steelbloom" }, { itemID = 3369, quantity = 1, name = "Grave Moss" }, { itemID = 3371, quantity = 1, name = "Empty Vial" } } },
+    { outputItemID = 6048, outputQuantity = 1, name = "Shadow Protection Potion", ingredients = { { itemID = 3369, quantity = 1, name = "Grave Moss" }, { itemID = 3356, quantity = 1, name = "Kingsblood" }, { itemID = 3372, quantity = 1, name = "Leaded Vial" } } },
+    { outputItemID = 250940, outputQuantity = 1, name = "Frenzy Potion", ingredients = { { itemID = 3818, quantity = 2, name = "Fadeleaf" }, { itemID = 2450, quantity = 2, name = "Briarthorn" }, { itemID = 3372, quantity = 1, name = "Leaded Vial" } } },
+    { outputItemID = 5634, outputQuantity = 1, name = "Free Action Potion", ingredients = { { itemID = 6370, quantity = 2, name = "Blackmouth Oil" }, { itemID = 3820, quantity = 1, name = "Stranglekelp" }, { itemID = 3372, quantity = 1, name = "Leaded Vial" } } },
+    { outputItemID = 3827, outputQuantity = 1, name = "Mana Potion", ingredients = { { itemID = 3820, quantity = 1, name = "Stranglekelp" }, { itemID = 3356, quantity = 1, name = "Kingsblood" }, { itemID = 3372, quantity = 1, name = "Leaded Vial" } } },
+    { outputItemID = 3823, outputQuantity = 1, name = "Lesser Invisibility Potion", ingredients = { { itemID = 3818, quantity = 1, name = "Fadeleaf" }, { itemID = 3355, quantity = 1, name = "Wild Steelbloom" }, { itemID = 3372, quantity = 1, name = "Leaded Vial" } } },
+    { outputItemID = 6049, outputQuantity = 1, name = "Fire Protection Potion", ingredients = { { itemID = 4402, quantity = 1, name = "Small Flame Sac" }, { itemID = 6371, quantity = 1, name = "Fire Oil" }, { itemID = 3372, quantity = 1, name = "Leaded Vial" } } },
+    { outputItemID = 247241, outputQuantity = 1, name = "Greater Discolored Healing Potion", ingredients = { { itemID = 3372, quantity = 1, name = "Leaded Vial" }, { itemID = 3356, quantity = 1, name = "Kingsblood" }, { itemID = 730, quantity = 1, name = "Murloc Eye" } } },
+    { outputItemID = 5633, outputQuantity = 1, name = "Great Rage Potion", ingredients = { { itemID = 5637, quantity = 1, name = "Large Fang" }, { itemID = 3356, quantity = 1, name = "Kingsblood" }, { itemID = 3372, quantity = 1, name = "Leaded Vial" } } },
+    { outputItemID = 250947, outputQuantity = 1, name = "Greater Mender's Potion", ingredients = { { itemID = 8836, quantity = 2, name = "Arthas' Tears" }, { itemID = 8831, quantity = 1, name = "Purple Lotus" }, { itemID = 8925, quantity = 1, name = "Crystal Vial" } } },
+    { outputItemID = 250935, outputQuantity = 1, name = "Greater Spellblasting Potion", ingredients = { { itemID = 3356, quantity = 2, name = "Kingsblood" }, { itemID = 3818, quantity = 1, name = "Fadeleaf" }, { itemID = 3372, quantity = 1, name = "Leaded Vial" } } },
+    { outputItemID = 250941, outputQuantity = 1, name = "Greater Frenzy Potion", ingredients = { { itemID = 4625, quantity = 3, name = "Firebloom" }, { itemID = 3818, quantity = 2, name = "Fadeleaf" }, { itemID = 3372, quantity = 1, name = "Leaded Vial" } } },
+    { outputItemID = 6050, outputQuantity = 1, name = "Frost Protection Potion", ingredients = { { itemID = 3819, quantity = 1, name = "Wintersbite" }, { itemID = 3821, quantity = 1, name = "Goldthorn" }, { itemID = 3372, quantity = 1, name = "Leaded Vial" } } },
+    { outputItemID = 6052, outputQuantity = 1, name = "Nature Protection Potion", ingredients = { { itemID = 3357, quantity = 1, name = "Liferoot" }, { itemID = 3820, quantity = 1, name = "Stranglekelp" }, { itemID = 3372, quantity = 1, name = "Leaded Vial" } } },
+    { outputItemID = 6149, outputQuantity = 1, name = "Greater Mana Potion", ingredients = { { itemID = 3358, quantity = 1, name = "Khadgar's Whisker" }, { itemID = 3821, quantity = 1, name = "Goldthorn" }, { itemID = 3372, quantity = 1, name = "Leaded Vial" } } },
+    { outputItemID = 9036, outputQuantity = 1, name = "Magic Resistance Potion", ingredients = { { itemID = 3358, quantity = 1, name = "Khadgar's Whisker" }, { itemID = 8831, quantity = 1, name = "Purple Lotus" }, { itemID = 8925, quantity = 1, name = "Crystal Vial" } } },
+    { outputItemID = 9030, outputQuantity = 1, name = "Restorative Potion", ingredients = { { itemID = 7067, quantity = 1, name = "Elemental Earth" }, { itemID = 3821, quantity = 1, name = "Goldthorn" }, { itemID = 8925, quantity = 1, name = "Crystal Vial" } } },
+    { outputItemID = 4623, outputQuantity = 1, name = "Lesser Stoneshield Potion", ingredients = { { itemID = 3858, quantity = 1, name = "Mithril Ore" }, { itemID = 3821, quantity = 1, name = "Goldthorn" }, { itemID = 3372, quantity = 1, name = "Leaded Vial" } } },
+    { outputItemID = 9144, outputQuantity = 1, name = "Wildvine Potion", ingredients = { { itemID = 8153, quantity = 1, name = "Wildvine" }, { itemID = 8831, quantity = 1, name = "Purple Lotus" }, { itemID = 8925, quantity = 1, name = "Crystal Vial" } } },
+    { outputItemID = 247242, outputQuantity = 1, name = "Superior Discolored Healing Potion", ingredients = { { itemID = 8925, quantity = 1, name = "Crystal Vial" }, { itemID = 8838, quantity = 1, name = "Sungrass" }, { itemID = 730, quantity = 1, name = "Murloc Eye" } } },
+    { outputItemID = 250948, outputQuantity = 1, name = "Superior Mender's Potion", ingredients = { { itemID = 8838, quantity = 2, name = "Sungrass" }, { itemID = 8836, quantity = 1, name = "Arthas' Tears" }, { itemID = 8925, quantity = 1, name = "Crystal Vial" } } },
+    { outputItemID = 12190, outputQuantity = 1, name = "Dreamless Sleep Potion", ingredients = { { itemID = 8831, quantity = 3, name = "Purple Lotus" }, { itemID = 8925, quantity = 1, name = "Crystal Vial" } } },
+    { outputItemID = 250936, outputQuantity = 1, name = "Superior Spellblasting Potion", ingredients = { { itemID = 3819, quantity = 2, name = "Wintersbite" }, { itemID = 3358, quantity = 2, name = "Khadgar's Whisker" }, { itemID = 3372, quantity = 1, name = "Leaded Vial" } } },
+    { outputItemID = 9172, outputQuantity = 1, name = "Invisibility Potion", ingredients = { { itemID = 8845, quantity = 1, name = "Ghost Mushroom" }, { itemID = 8838, quantity = 1, name = "Sungrass" }, { itemID = 8925, quantity = 1, name = "Crystal Vial" } } },
+    { outputItemID = 250942, outputQuantity = 1, name = "Superior Frenzy Potion", ingredients = { { itemID = 8839, quantity = 3, name = "Blindweed" }, { itemID = 4625, quantity = 2, name = "Firebloom" }, { itemID = 8925, quantity = 1, name = "Crystal Vial" } } },
+    { outputItemID = 250953, outputQuantity = 1, name = "Dragonfire Potion", ingredients = { { itemID = 13465, quantity = 2, name = "Mountain Silversage" }, { itemID = 4625, quantity = 2, name = "Firebloom" }, { itemID = 8925, quantity = 1, name = "Crystal Vial" } } },
+    { outputItemID = 3387, outputQuantity = 1, name = "Limited Invulnerability Potion", ingredients = { { itemID = 8839, quantity = 2, name = "Blindweed" }, { itemID = 8845, quantity = 1, name = "Ghost Mushroom" }, { itemID = 8925, quantity = 1, name = "Crystal Vial" } } },
+    { outputItemID = 13442, outputQuantity = 1, name = "Mighty Rage Potion", ingredients = { { itemID = 8846, quantity = 3, name = "Gromsblood" }, { itemID = 8925, quantity = 1, name = "Crystal Vial" } } },
+    { outputItemID = 13443, outputQuantity = 1, name = "Superior Mana Potion", ingredients = { { itemID = 8838, quantity = 2, name = "Sungrass" }, { itemID = 8839, quantity = 2, name = "Blindweed" }, { itemID = 8925, quantity = 1, name = "Crystal Vial" } } },
+    { outputItemID = 250951, outputQuantity = 1, name = "Caustic Smog Potion", ingredients = { { itemID = 8845, quantity = 2, name = "Ghost Mushroom" }, { itemID = 3369, quantity = 2, name = "Grave Moss" }, { itemID = 8925, quantity = 1, name = "Crystal Vial" } } },
+    { outputItemID = 250950, outputQuantity = 1, name = "Potion of Venomous Blood", ingredients = { { itemID = 8846, quantity = 3, name = "Gromsblood" }, { itemID = 13466, quantity = 2, name = "Plaguebloom" }, { itemID = 8925, quantity = 1, name = "Crystal Vial" } } },
+    { outputItemID = 20002, outputQuantity = 1, name = "Greater Dreamless Sleep Potion", ingredients = { { itemID = 13463, quantity = 2, name = "Dreamfoil" }, { itemID = 13464, quantity = 1, name = "Golden Sansam" }, { itemID = 8925, quantity = 1, name = "Crystal Vial" } } },
+    { outputItemID = 250949, outputQuantity = 1, name = "Major Mender's Potion", ingredients = { { itemID = 13463, quantity = 3, name = "Dreamfoil" }, { itemID = 8838, quantity = 1, name = "Sungrass" }, { itemID = 18256, quantity = 1, name = "Imbued Vial" } } },
+    { outputItemID = 250954, outputQuantity = 1, name = "Potion of Elemental Purging", ingredients = { { itemID = 4625, quantity = 2, name = "Firebloom" }, { itemID = 3819, quantity = 2, name = "Wintersbite" }, { itemID = 8925, quantity = 1, name = "Crystal Vial" } } },
+    { outputItemID = 250955, outputQuantity = 1, name = "Potion of Beast Slaying", ingredients = { { itemID = 8846, quantity = 2, name = "Gromsblood" }, { itemID = 13466, quantity = 2, name = "Plaguebloom" }, { itemID = 18256, quantity = 1, name = "Imbued Vial" } } },
+    { outputItemID = 13455, outputQuantity = 1, name = "Greater Stoneshield Potion", ingredients = { { itemID = 13423, quantity = 3, name = "Stonescale Oil" }, { itemID = 10620, quantity = 1, name = "Thorium Ore" }, { itemID = 8925, quantity = 1, name = "Crystal Vial" } } },
+    { outputItemID = 250937, outputQuantity = 1, name = "Major Spellblasting Potion", ingredients = { { itemID = 13463, quantity = 2, name = "Dreamfoil" }, { itemID = 13465, quantity = 1, name = "Mountain Silversage" }, { itemID = 18256, quantity = 1, name = "Imbued Vial" } } },
+    { outputItemID = 13462, outputQuantity = 1, name = "Purification Potion", ingredients = { { itemID = 13467, quantity = 2, name = "Icecap" }, { itemID = 13466, quantity = 2, name = "Plaguebloom" }, { itemID = 8925, quantity = 1, name = "Crystal Vial" } } },
+    { outputItemID = 20008, outputQuantity = 1, name = "Living Action Potion", ingredients = { { itemID = 13467, quantity = 2, name = "Icecap" }, { itemID = 13465, quantity = 2, name = "Mountain Silversage" }, { itemID = 10286, quantity = 2, name = "Heart of the Wild" }, { itemID = 8925, quantity = 1, name = "Crystal Vial" } } },
+    { outputItemID = 250943, outputQuantity = 1, name = "Major Frenzy Potion", ingredients = { { itemID = 13466, quantity = 3, name = "Plaguebloom" }, { itemID = 8839, quantity = 2, name = "Blindweed" }, { itemID = 18256, quantity = 1, name = "Imbued Vial" } } },
+    { outputItemID = 13457, outputQuantity = 1, name = "Greater Fire Protection Potion", ingredients = { { itemID = 7068, quantity = 1, name = "Elemental Fire" }, { itemID = 13463, quantity = 1, name = "Dreamfoil" }, { itemID = 8925, quantity = 1, name = "Crystal Vial" } } },
+    { outputItemID = 13456, outputQuantity = 1, name = "Greater Frost Protection Potion", ingredients = { { itemID = 7070, quantity = 1, name = "Elemental Water" }, { itemID = 13463, quantity = 1, name = "Dreamfoil" }, { itemID = 8925, quantity = 1, name = "Crystal Vial" } } },
+    { outputItemID = 13458, outputQuantity = 1, name = "Greater Nature Protection Potion", ingredients = { { itemID = 7067, quantity = 1, name = "Elemental Earth" }, { itemID = 13463, quantity = 1, name = "Dreamfoil" }, { itemID = 8925, quantity = 1, name = "Crystal Vial" } } },
+    { outputItemID = 13461, outputQuantity = 1, name = "Greater Arcane Protection Potion", ingredients = { { itemID = 11176, quantity = 1, name = "Dream Dust" }, { itemID = 13463, quantity = 1, name = "Dreamfoil" }, { itemID = 8925, quantity = 1, name = "Crystal Vial" } } },
+    { outputItemID = 13459, outputQuantity = 1, name = "Greater Shadow Protection Potion", ingredients = { { itemID = 3824, quantity = 1, name = "Shadow Oil" }, { itemID = 13463, quantity = 1, name = "Dreamfoil" }, { itemID = 8925, quantity = 1, name = "Crystal Vial" } } },
+    { outputItemID = 13460, outputQuantity = 1, name = "Greater Holy Protection Potion", ingredients = { { itemID = 7069, quantity = 1, name = "Elemental Air" }, { itemID = 13463, quantity = 1, name = "Dreamfoil" }, { itemID = 8925, quantity = 1, name = "Crystal Vial" } } },
+    { outputItemID = 13444, outputQuantity = 1, name = "Major Mana Potion", ingredients = { { itemID = 13463, quantity = 3, name = "Dreamfoil" }, { itemID = 13467, quantity = 2, name = "Icecap" }, { itemID = 8925, quantity = 1, name = "Crystal Vial" } } },
+    { outputItemID = 18253, outputQuantity = 1, name = "Major Rejuvenation Potion", ingredients = { { itemID = 10286, quantity = 1, name = "Heart of the Wild" }, { itemID = 13464, quantity = 4, name = "Golden Sansam" }, { itemID = 13463, quantity = 4, name = "Dreamfoil" }, { itemID = 18256, quantity = 1, name = "Imbued Vial" } } },
+    { outputItemID = 241650, outputQuantity = 1, name = "Major Discolored Healing Potion", ingredients = { { itemID = 8925, quantity = 1, name = "Crystal Vial" }, { itemID = 13466, quantity = 1, name = "Plaguebloom" }, { itemID = 730, quantity = 1, name = "Murloc Eye" } } },
+}
+
+PP.CatalogByOutput = {}
+for _, recipe in ipairs(PP.Recipes) do
+    PP.CatalogByOutput[recipe.outputItemID] = recipe
+end
+
+-- Recipe spell IDs are used only to read the character's learned recipes.
+-- Item IDs remain the identity used by the catalog, UI, cache, and AH scanner.
+PP.RecipeSpellToOutput = {
+    [2331] = 2455, [1244645] = 247239, [7841] = 6372, [1244646] = 247240,
+    [3173] = 3385, [1244647] = 247241, [3452] = 3827, [1251744] = 250947,
+    [3448] = 3823, [11448] = 6149, [11452] = 9030, [1244648] = 247242,
+    [15833] = 12190, [1251741] = 250944, [1251729] = 250932, [1251735] = 250938,
+    [2332] = 2456, [4508] = 4596, [6617] = 5631, [2335] = 2459,
+    [1251742] = 250945, [1251730] = 250933, [1251736] = 250939, [7255] = 6051,
+    [3172] = 3384, [1251743] = 250946, [1251731] = 250934, [7256] = 6048,
+    [1251737] = 250940, [6624] = 5634, [7257] = 6049, [6618] = 5633,
+    [1251732] = 250935, [1251738] = 250941, [7258] = 6050, [7259] = 6052,
+    [11453] = 9036, [4942] = 4623, [11458] = 9144, [1251745] = 250948,
+    [1251733] = 250936, [11464] = 9172, [1251739] = 250942, [1251751] = 250953,
+    [3175] = 3387, [1231583] = 241650, [17552] = 13442, [17553] = 13443,
+    [1251749] = 250951, [1251748] = 250950, [24366] = 20002, [1251747] = 250949,
+    [1251753] = 250955, [1251752] = 250954, [17570] = 13455, [1251734] = 250937,
+    [24367] = 20008, [17572] = 13462, [1251740] = 250943, [17577] = 13461,
+    [17574] = 13457, [17575] = 13456, [17579] = 13460, [17576] = 13458,
+    [17578] = 13459, [17580] = 13444, [22732] = 18253,
+}
